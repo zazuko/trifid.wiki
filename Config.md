@@ -1,18 +1,18 @@
 # config
 
-## Base Config
+## Extend from other configs
 
-**status**: _open_
+**status**: _accepted_
 
-It's possible to inherit from other configuration files with the `baseConfig` property.
+It's possible to inherit from other configuration files with the `extends` property.
 Multiple files can be given.
 The value is always an array.
-All files are merged in sequence starting at index 0 of the `baseConfig` array.
+All files are merged in sequence starting at index 0 of the `extends` array.
 The current config is the last one merged to the complete config.
 
 ```json
 {
-  "baseConfig": [
+  "extends": [
     "trifid:config-sparql.json",
     "trifid:config-sparql-addons.json"
   ]  
