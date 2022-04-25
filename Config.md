@@ -2,6 +2,8 @@
 
 ## Middlewares
 
+**status**: _accepted_
+
 All middlewares are defined in the `middlewares` property.
 The value of the property is an object.
 Each middleware instance uses it own key.
@@ -21,6 +23,8 @@ A string is used that will be processed by ESM `import()`.
 ```
 
 ### Config
+
+**status**: _accepted_
 
 Properties defined in `globals` are merged into the scoped config.
 The value given in `globals` can be overwritten in the scoped config.
@@ -45,6 +49,8 @@ Using a `null`-value will prevent merging the specific property.
 ```
 
 ### Middleware Factory
+
+**status**: _open_
 
 The middleware factory is called with the scoped config as the first argument.
 As a second argument the full processed config is given (resolved variables).
