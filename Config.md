@@ -1,0 +1,58 @@
+# config
+
+## Middlewares
+
+All middlewares are defined in the `middlewares` property.
+The value of the property is an object.
+Each middleware instance uses it own key.
+The order of loading the middlewares is defined by the value of the `order` property.
+The `module` property points to the module to load.
+A string is used that will be processed by ESM `import()`.
+
+```json
+{
+  "middlewares": {
+    "templateEngine": {
+      "order": 10,
+      "module": "trifid-plugin-cotton-candy"
+    }
+  }
+}
+```
+
+### Config
+
+Properties defined in `globals` are merged into the scoped config.
+The value given in `globals` can be overwritten in the scoped config.
+Using a `null`-value will prevent merging the specific property.
+
+```json
+{
+  "globals": {
+    "endpointUrl": "env:SPARQL_ENDPOINT_URL"
+  },
+  "middlewares": {
+    "templateEngine": {
+      "order": 10,
+      "module": "trifid-plugin-cotton-candy",
+      "config": {
+        "endpointUrl": "env:ENDPOINT_URL",
+        "empty": null
+      }
+    }
+  }
+}
+```
+
+### Middleware Factory
+
+The middleware factory is called with the scoped config as the first argument.
+As a second argument the full processed config is given (resolved variables).
+
+```javascript
+function factory (scopedConfig, completeConfig) {
+  return (req, res, next) => {
+    
+  }
+}
+```
