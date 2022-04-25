@@ -1,5 +1,24 @@
 # config
 
+## Base Config
+
+**status**: _open_
+
+It's possible to inherit from other configuration files with the `baseConfig` property.
+Multiple files can be given.
+The value is always an array.
+All files are merged in sequence starting at index 0 of the `baseConfig` array.
+The current config is the last one merged to the complete config.
+
+```json
+{
+  "baseConfig": [
+    "trifid:config-sparql.json",
+    "trifid:config-sparql-addons.json"
+  ]  
+}
+```
+
 ## Middlewares
 
 **status**: _accepted_
