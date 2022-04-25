@@ -19,6 +19,27 @@ The current config is the last one merged to the complete config.
 }
 ```
 
+## Server
+
+**status**: _open_
+
+All server-related settings can be found under the `server` property.
+The `listener` section contains all information about the listener.
+Express settings are defined in the `express` section.
+
+```json
+{
+  "server": {
+    "listener": {
+      "port": 8080
+    },
+    "express": {
+      "trust proxy": "loopback"
+    }
+  }
+}
+```
+
 ## Middlewares
 
 **status**: _accepted_
