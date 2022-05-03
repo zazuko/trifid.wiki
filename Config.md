@@ -21,7 +21,7 @@ The current config is the last one merged to the complete config.
 
 ## Server
 
-**status**: _open_
+**status**: _accepted_
 
 All server-related settings can be found under the `server` property.
 The `listener` section contains all information about the listener.
@@ -92,11 +92,16 @@ Using a `null`-value will prevent merging the specific property.
 
 **status**: _open_
 
-The middleware factory is called with the scoped config as the first argument.
-As a second argument the full processed config is given (resolved variables).
+The middleware factory is called with a single argument `trifid` which will be an object.
+This object will have a property called `config` to access a configuration key (it will take `globals` and add every property from the `config` part defined in the middleware).
+To access a particular config field from the middleware (called `particularField` for example), the following can be used: `trifid.config.particularField`.
 
-```javascript
-function factory (scopedConfig, completeConfig) {
+```js
+function factory (trifid) {
+  // access a configuration property:
+  const particularField = trifid.config.particularField
+  // ...do something
+
   return (req, res, next) => {
     
   }
