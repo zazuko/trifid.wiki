@@ -8,14 +8,35 @@ The value is always an array.
 All files are merged in sequence starting at index 0 of the `extends` array.
 The current config is the last one merged to the complete config.
 
-```json
+<table>
+<thead>
+  <tr>
+    <th>YAML</th>
+    <th>JSON</th>
+  </tr>
+</thead>
+<tbody>
+  <tr>
+    <td>
+<pre lang="yaml">
+extends:
+  - trifid:config-sparql.json
+  - trifid:config-sparql-addons.json
+</pre>
+    </td>
+    <td>
+<pre lang="json">
 {
   "extends": [
     "trifid:config-sparql.json",
     "trifid:config-sparql-addons.json"
   ]  
 }
-```
+</pre>
+    </td>
+  </tr>
+</tbody>
+</table>
 
 ## Server
 
@@ -23,7 +44,28 @@ All server-related settings can be found under the `server` property.
 The `listener` section contains all information about the listener.
 Express settings are defined in the `express` section.
 
-```json
+<table>
+<thead>
+  <tr>
+    <th>YAML</th>
+    <th>JSON</th>
+  </tr>
+</thead>
+<tbody>
+  <tr>
+    <td>
+<pre lang="yaml">
+server:
+  listener:
+    port: 8080
+    host: 0.0.0.0
+  logLevel: info
+  express:
+    trust proxy: loopback
+</pre>
+    </td>
+    <td>
+<pre lang="json">
 {
   "server": {
     "listener": {
@@ -36,7 +78,11 @@ Express settings are defined in the `express` section.
     }
   }
 }
-```
+</pre>
+    </td>
+  </tr>
+</tbody>
+</table>
 
 ## Middlewares
 
@@ -47,7 +93,25 @@ The order of loading the middlewares is defined by the value of the `order` prop
 The `module` property points to the module to load.
 A string is used that will be processed by ESM `import()`.
 
-```json
+<table>
+<thead>
+  <tr>
+    <th>YAML</th>
+    <th>JSON</th>
+  </tr>
+</thead>
+<tbody>
+  <tr>
+    <td>
+<pre lang="yaml">
+middlewares:
+  templateEngine:
+    order: 10
+    module: trifid-plugin-cotton-candy
+</pre>
+    </td>
+    <td>
+<pre lang="json">
 {
   "middlewares": {
     "templateEngine": {
@@ -56,7 +120,11 @@ A string is used that will be processed by ESM `import()`.
     }
   }
 }
-```
+</pre>
+    </td>
+  </tr>
+</tbody>
+</table>
 
 ### Config
 
@@ -64,7 +132,30 @@ Properties defined in `globals` are merged into the scoped config.
 The value given in `globals` can be overwritten in the scoped config.
 Using a `null`-value will prevent merging the specific property.
 
-```json
+<table>
+<thead>
+  <tr>
+    <th>YAML</th>
+    <th>JSON</th>
+  </tr>
+</thead>
+<tbody>
+  <tr>
+    <td>
+<pre lang="yaml">
+globals:
+  endpointUrl: env:SPARQL_ENDPOINT_URL
+middlewares:
+  templateEngine:
+    order: 10
+    module: trifid-plugin-cotton-candy
+    config:
+      endpointUrl: env:ENDPOINT_URL
+      empty: null
+</pre>
+    </td>
+    <td>
+<pre lang="json">
 {
   "globals": {
     "endpointUrl": "env:SPARQL_ENDPOINT_URL"
@@ -80,7 +171,11 @@ Using a `null`-value will prevent merging the specific property.
     }
   }
 }
-```
+</pre>
+    </td>
+  </tr>
+</tbody>
+</table>
 
 ### Middleware Factory
 
