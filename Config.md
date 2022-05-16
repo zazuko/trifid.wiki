@@ -97,7 +97,7 @@ const factory = (trifid) => {
   const { config, logger } = trifid
 
   // access a configuration property:
-  const particularField = config
+  const { particularField } = config
 
   // …do things
 
