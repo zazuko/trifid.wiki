@@ -93,6 +93,11 @@ The order of loading the middlewares is defined by the value of the `order` prop
 The `module` property points to the module to load.
 A string is used that will be processed by ESM `import()`.
 
+Some additional properties:
+- `paths`: can either be a string or an array of strings: the paths where to load this particular middleware
+- `methods`: can either be a string or an array of strings: the HTTP methods to use for this specific middleware (by default, the middleware will be called on each call)
+- `hosts`: can either be a string or an array of strings: the hosts where to load this particular middleware
+
 <table>
 <thead>
   <tr>
