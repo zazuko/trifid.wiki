@@ -2,8 +2,6 @@
 
 ## Extend from other configs
 
-**status**: _accepted_
-
 It's possible to inherit from other configuration files with the `extends` property.
 Multiple files can be given.
 The value is always an array.
@@ -21,8 +19,6 @@ The current config is the last one merged to the complete config.
 
 ## Server
 
-**status**: _accepted_
-
 All server-related settings can be found under the `server` property.
 The `listener` section contains all information about the listener.
 Express settings are defined in the `express` section.
@@ -31,8 +27,10 @@ Express settings are defined in the `express` section.
 {
   "server": {
     "listener": {
-      "port": 8080
+      "port": 8080,
+      "host": "0.0.0.0"
     },
+    "logLevel": "info",
     "express": {
       "trust proxy": "loopback"
     }
@@ -41,8 +39,6 @@ Express settings are defined in the `express` section.
 ```
 
 ## Middlewares
-
-**status**: _accepted_
 
 All middlewares are defined in the `middlewares` property.
 The value of the property is an object.
@@ -63,8 +59,6 @@ A string is used that will be processed by ESM `import()`.
 ```
 
 ### Config
-
-**status**: _accepted_
 
 Properties defined in `globals` are merged into the scoped config.
 The value given in `globals` can be overwritten in the scoped config.
@@ -90,19 +84,28 @@ Using a `null`-value will prevent merging the specific property.
 
 ### Middleware Factory
 
-**status**: _open_
-
 The middleware factory is called with a single argument `trifid` which will be an object.
 This object will have a property called `config` to access a configuration key (it will take `globals` and add every property from the `config` part defined in the middleware).
 To access a particular config field from the middleware (called `particularField` for example), the following can be used: `trifid.config.particularField`.
 
+The `trifid` object also exposes the following fields:
+- `logger`: a logger to use (default supported log levels: `'fatal'`, `'error'`, `'warn'`, `'info'`, `'debug'`, `'trace'`, `'silent'`) ; the default log level can be configured using the `server.logLevel` key
+- `server`: the Express instance (if the middleware needs to do really special stuff)
+
 ```js
-function factory (trifid) {
+const factory = (trifid) => {
+  const { config, logger } = trifid
+
   // access a configuration property:
-  const particularField = trifid.config.particularField
-  // ...do something
+  const particularField = config
+
+  // …do things
 
   return (req, res, next) => {
+    // …so some things
+
+    // use the logger for example
+    logger.debug('the middleware was called!')
     
   }
 }
