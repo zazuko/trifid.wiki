@@ -210,3 +210,13 @@ const factory = (trifid) => {
   }
 }
 ```
+
+# Well-known configuration fields
+
+To have things consistent across the majority of middlewares, here is a list of configuration properties to use:
+
+- `datasetBaseUrl`: the base URL for this dataset
+- `sparqlEndpoint`: an object containing the following fields:
+  - `url`: URL of the SPARQL endpoint
+  - `username`: username to authenticate against the SPARQL endpoint
+  - `password`: password used for authentication
