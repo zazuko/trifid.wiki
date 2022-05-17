@@ -1,6 +1,4 @@
-# config
-
-## Extend from other configs
+# Extend from other configs
 
 It's possible to inherit from other configuration files with the `extends` property.
 Multiple files can be given.
@@ -38,7 +36,7 @@ extends:
 </tbody>
 </table>
 
-## Server
+# Server
 
 All server-related settings can be found under the `server` property.
 The `listener` section contains all information about the listener.
@@ -84,7 +82,7 @@ server:
 </tbody>
 </table>
 
-## Middlewares
+# Middlewares
 
 All middlewares are defined in the `middlewares` property.
 The value of the property is an object.
@@ -131,10 +129,12 @@ middlewares:
 </tbody>
 </table>
 
-### Config
+## Configure middlewares
 
 Properties defined in `globals` are merged into the scoped config.
+
 The value given in `globals` can be overwritten in the scoped config.
+
 Using a `null`-value will prevent merging the specific property.
 
 <table>
@@ -182,7 +182,7 @@ middlewares:
 </tbody>
 </table>
 
-### Middleware Factory
+## Middleware Factory
 
 The middleware factory is called with a single argument `trifid` which will be an object.
 This object will have a property called `config` to access a configuration key (it will take `globals` and add every property from the `config` part defined in the middleware).
