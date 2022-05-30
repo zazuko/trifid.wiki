@@ -211,6 +211,42 @@ const factory = (trifid) => {
 }
 ```
 
+# Template engine
+
+The `trifid-core` package includes a simple template engine that middlewares can rely on.
+The objective is to provide an simple, configurable and standard option to serve HTML content.
+
+Here is all configuration fields:
+
+```yaml
+template:
+  files:
+    main: path/to/another/default/layout.hbs
+    header: path/to/another/header.hbs
+    footer: path/to/another/footer.hbs
+  title: "Default Trifid instance title"
+  scripts:
+    - path/to/additional/script1.js
+    - path/to/additional/script2.js
+  styles:
+    - path/to/additional/style1.css
+    - path/to/additional/style2.css
+  disableHeader: false
+  disableFooter: false
+```
+
+The `trifid-core` package will try to do the following:
+1. read all entries in the `files` property
+2. load each file content, and map it with the key
+3. use the `main` entry as the default layout, and replace `{{{ key }}}` with the content of the file specified with that `key`.
+4. do some Handlebars transformations if some are specified in the layout
+
+The default value of the `<title>` tag can be set by using the `title` value.
+
+Some additional scripts and styles can be added by using the specified fields in the configuration.
+
+If a middleware do not want to render the header or the footer part, they can rely on the `disableHeader` and `disableFooter` options.
+
 # Well-known configuration fields
 
 To have things consistent across the majority of middlewares, here is a list of configuration properties to use:
