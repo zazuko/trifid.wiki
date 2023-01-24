@@ -127,7 +127,9 @@ const factory = (trifid) => {
   return async (req, res, _next) => {
     res.send(await render(`${currentDir}/../views/your-view.hbs`, {
       url: req.url,
-      name: 'John Doe'
+      name: 'John Doe',
+
+      locals: res.locals
     }, { title: 'My custom page' }))
   }
 }
