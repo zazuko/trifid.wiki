@@ -225,7 +225,8 @@ template:
     header: path/to/another/header.hbs
     footer: path/to/another/footer.hbs
   partials:
-    name: path/to/a/partial.hbs
+    partialName1: path/to/a/partial.hbs
+    partialName2: path/to/another/partial.hbs
   title: "Default Trifid instance title"
   scripts:
     - path/to/additional/script1.js
@@ -251,7 +252,7 @@ If a middleware do not want to render the header or the footer part, they can re
 
 For complex templates, usage of Handlebars partials can be required.
 Declare partials the same way you declare template files, but in the `partials` section instead of `files`.
-The partial can be accessible from templates by using `{{> name}}`, where `name` is the key of the partial you used in the configuration file.
+The partial can be accessible from templates by using `{{> partialName}}`, where `partialName` is the key of the partial you used in the configuration file.
 
 # Well-known configuration fields
 
