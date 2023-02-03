@@ -28,11 +28,9 @@ Here is the list of plugins that supports the new configuration system:
 - [`trifid-plugin-yasgui`](https://github.com/zazuko/trifid-plugin-yasgui)
 - [`trifid-plugin-sparql-proxy`](https://github.com/zazuko/trifid-plugin-sparql-proxy)
 - [`trifid-plugin-ckan`](https://github.com/zazuko/trifid-plugin-ckan)
-
-Here is the list of the plugins that currently do not support the new configuration system:
-
 - [`trifid-plugin-graph-explorer`](https://github.com/zazuko/trifid-plugin-graph-explorer)
 - [`trifid-plugin-spex`](https://github.com/zazuko/trifid-plugin-spex)
+- [`trifid-plugin-i18n`](https://github.com/zazuko/trifid-plugin-i18n)
 
 ## Deprecated
 
@@ -42,7 +40,6 @@ Those plugins will be deprecated with the new `trifid-core` version:
 - [`trifid-plugin-renderer`](https://github.com/zazuko/trifid-plugin-renderer), replaced by [trifid-renderer-entity](https://github.com/zazuko/trifid-renderer-entity)
 - [`trifid-handler-file`](https://github.com/zazuko/trifid-handler-file), replaced by [`trifid-handler-fetch`](https://github.com/zazuko/trifid-handler-fetch)
 - [`trifid-handler-fs`](https://github.com/zazuko/trifid-handler-fs), replaced by [`trifid-handler-fetch`](https://github.com/zazuko/trifid-handler-fetch)
-- [`trifid-plugin-i18n`](https://github.com/zazuko/trifid-plugin-i18n), will be included in [`trifid-core`](https://github.com/zazuko/trifid-core)
 
 Those plugins are not maintained and will not be updated to support the new configuration system:
 
