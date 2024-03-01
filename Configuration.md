@@ -18,16 +18,16 @@ The current config is the last one merged to the complete config.
     <td>
 <pre lang="yaml">
 extends:
-  - trifid:config-sparql.json
-  - trifid:config-sparql-addons.json
+  - ./config-sparql.yaml
+  - ./config-sparql-addons.yaml
 </pre>
     </td>
     <td>
 <pre lang="json">
 {
   "extends": [
-    "trifid:config-sparql.json",
-    "trifid:config-sparql-addons.json"
+    "./config-sparql.json",
+    "./config-sparql-addons.json"
   ]  
 }
 </pre>
@@ -35,6 +35,9 @@ extends:
   </tr>
 </tbody>
 </table>
+
+Make sure to use files that exists.
+You can use either YAML or JSON files.
 
 # Server
 
