@@ -225,7 +225,7 @@ const factory = (trifid) => {
       // …so some things
 
       const handler = async (_request, reply) => {
-        logger.debug('reached health endpoint')
+        logger.debug('reached my custom plugin')
 
         // …so some things
 
