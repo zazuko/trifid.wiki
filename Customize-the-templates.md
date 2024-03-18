@@ -70,6 +70,9 @@ This is an example of layout:
 <head>
   <meta charset="utf-8" />
   <title>{{#if title}}{{ title }}{{else}}Trifid{{/if}}</title>
+{{#each styles}}
+  <link rel="stylesheet" href="{{ this }}" />
+{{/each}}
 </head>
 
 <body>
@@ -84,6 +87,10 @@ This is an example of layout:
   {{#unless disableFooter}}
   {{{ footer }}}
   {{/unless}}
+
+{{#each scripts}}
+  <script src="{{ this }}"></script>
+{{/each}}
 </body>
 
 </html>
@@ -124,13 +131,21 @@ const currentDir = dirname(fileURLToPath(import.meta.url))
 const factory = (trifid) => {
   const { render } = trifid
 
-  return async (req, res, _next) => {
-    res.send(await render(`${currentDir}/../views/your-view.hbs`, {
-      url: req.url,
+  return {
+    defaultConfiguration: async () => {
+      return {
+        paths: ['/plugin/path'],
+        methods: ['GET'],
+      }
+    },
+    routeHandler: async () => {
+      const handler = async (_request, reply) => {
+        return reply.type('text/plain').send(await render(`${currentDir}/../views/your-view.hbs`, {
       name: 'John Doe',
-
-      locals: res.locals
     }, { title: 'My custom page' }))
+      }
+      return handler
+    },
   }
 }
 
