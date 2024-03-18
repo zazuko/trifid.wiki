@@ -43,7 +43,7 @@ You can use either YAML or JSON files.
 
 All server-related settings can be found under the `server` property.
 The `listener` section contains all information about the listener.
-Express settings are defined in the `express` section.
+Server options are defined in the `options` section.
 
 <table>
 <thead>
@@ -61,8 +61,8 @@ server:
     port: 8080
     host: 0.0.0.0
   logLevel: info
-  express:
-    trust proxy: loopback
+  options:
+    trustProxy: true
 </pre>
     </td>
     <td>
@@ -74,8 +74,8 @@ server:
       "host": "0.0.0.0"
     },
     "logLevel": "info",
-    "express": {
-      "trust proxy": "loopback"
+    "options": {
+      "trustProxy": true
     }
   }
 }
@@ -85,19 +85,23 @@ server:
 </tbody>
 </table>
 
-# Middlewares
+Since Trifid is using Fastify under the hood, here is the list of available options: https://fastify.dev/docs/latest/Reference/Server/
 
-All middlewares are defined in the `middlewares` property.
+# Plugins
+
+All plugins are defined in the `plugins` property.
 The value of the property is an object.
-Each middleware instance uses it own key.
-The order of loading the middlewares is defined by the value of the `order` property.
+Each plugin instance uses it own key.
+The order of loading the plugins is defined by the value of the `order` property, which is optional.
 The `module` property points to the module to load.
 A string is used that will be processed by ESM `import()`.
 
 Some additional properties:
-- `paths`: can either be a string or an array of strings: the paths where to load this particular middleware
-- `methods`: can either be a string or an array of strings: the HTTP methods to use for this specific middleware (by default, the middleware will be called on each call)
-- `hosts`: can either be a string or an array of strings: the hosts where to load this particular middleware
+- `paths`: can either be a string or an array of strings: the paths where to load this particular plugin
+- `methods`: can either be a string or an array of strings: the HTTP methods to use for this specific plugin (by default, the plugin will be called on each call)
+- `hosts`: can either be a string or an array of strings: the hosts where to load this particular plugin
+
+Some plugins provide default values for `paths` and `methods` if none are given.
 
 <table>
 <thead>
@@ -110,19 +114,26 @@ Some additional properties:
   <tr>
     <td>
 <pre lang="yaml">
-middlewares:
-  templateEngine:
-    order: 10
-    module: trifid-plugin-cotton-candy
+plugins:
+  static-assets:
+    module: trifid-core/plugins/static.js
+    order: 0
+    paths: /static-assets
+    config:
+      directory: file:static
 </pre>
     </td>
     <td>
 <pre lang="json">
 {
-  "middlewares": {
-    "templateEngine": {
+  "plugins": {
+    "static-assets": {
+      "module": "trifid-core/plugins/static.js"
       "order": 10,
-      "module": "trifid-plugin-cotton-candy"
+      "paths": "/static-assets",
+      "config": {
+        "directory": "file:static"
+      }
     }
   }
 }
@@ -132,7 +143,7 @@ middlewares:
 </tbody>
 </table>
 
-## Configure middlewares
+## Configure plugins
 
 Properties defined in `globals` are merged into the scoped config.
 
@@ -153,13 +164,12 @@ Using a `null`-value will prevent merging the specific property.
 <pre lang="yaml">
 globals:
   endpointUrl: env:SPARQL_ENDPOINT_URL
-middlewares:
-  templateEngine:
-    order: 10
-    module: trifid-plugin-cotton-candy
+plugins:
+  sparql-proxy:
+    module: "@zazuko/trifid-plugin-sparql-proxy"
+    paths: /query
     config:
       endpointUrl: env:ENDPOINT_URL
-      empty: null
 </pre>
     </td>
     <td>
@@ -168,13 +178,12 @@ middlewares:
   "globals": {
     "endpointUrl": "env:SPARQL_ENDPOINT_URL"
   },
-  "middlewares": {
-    "templateEngine": {
-      "order": 10,
-      "module": "trifid-plugin-cotton-candy",
+  "plugins": {
+    "sparql-proxy": {
+      "module": "@zazuko/trifid-plugin-sparql-proxy",
+      "paths": "/query",
       "config": {
-        "endpointUrl": "env:ENDPOINT_URL",
-        "empty": null
+        "endpointUrl": "env:ENDPOINT_URL"
       }
     }
   }
@@ -185,15 +194,15 @@ middlewares:
 </tbody>
 </table>
 
-## Middleware Factory
+## Plugin Factory
 
-The middleware factory is called with a single argument `trifid` which will be an object.
-This object will have a property called `config` to access a configuration key (it will take `globals` and add every property from the `config` part defined in the middleware).
-To access a particular config field from the middleware (called `particularField` for example), the following can be used: `trifid.config.particularField`.
+The plugin factory is called with a single argument `trifid` which will be an object.
+This object will have a property called `config` to access a configuration key (it will take `globals` and add every property from the `config` part defined in the plugin).
+To access a particular config field from the plugin (called `particularField` for example), the following can be used: `trifid.config.particularField`.
 
 The `trifid` object also exposes the following fields:
 - `logger`: a logger to use (default supported log levels: `'fatal'`, `'error'`, `'warn'`, `'info'`, `'debug'`, `'trace'`, `'silent'`) ; the default log level can be configured using the `server.logLevel` key
-- `server`: the Express instance (if the middleware needs to do really special stuff)
+- `server`: the Fastify instance
 
 ```js
 const factory = (trifid) => {
@@ -204,19 +213,33 @@ const factory = (trifid) => {
 
   // …do things
 
-  return (req, res, next) => {
-    // …so some things
+  return {
+    // Register default paths and methods, in case none was provided in the configuration file
+    defaultConfiguration: async () => {
+      return {
+        paths: ['/plugin/path'],
+        methods: ['GET'],
+      }
+    },
+    routeHandler: async () => {
+      // …so some things
 
-    // use the logger for example
-    logger.debug('the middleware was called!')
-    
+      const handler = async (_request, reply) => {
+        logger.debug('reached health endpoint')
+
+        // …so some things
+
+        return reply.type('text/plain').send('Hello, world!\n')
+      }
+      return handler
+    },
   }
 }
 ```
 
 # Template engine
 
-The `trifid-core` package includes a simple template engine that middlewares can rely on.
+The `trifid-core` package includes a simple template engine that plugins can rely on.
 The objective is to provide an simple, configurable and standard option to serve HTML content.
 
 Here is all configuration fields:
@@ -251,7 +274,7 @@ The default value of the `<title>` tag can be set by using the `title` value.
 
 Some additional scripts and styles can be added by using the specified fields in the configuration.
 
-If a middleware do not want to render the header or the footer part, they can rely on the `disableHeader` and `disableFooter` options.
+If a plugin do not want to render the header or the footer part, they can rely on the `disableHeader` and `disableFooter` options.
 
 For complex templates, usage of Handlebars partials can be required.
 Declare partials the same way you declare template files, but in the `partials` section instead of `files`.
@@ -259,10 +282,7 @@ The partial can be accessible from templates by using `{{> partialName}}`, where
 
 # Well-known configuration fields
 
-To have things consistent across the majority of middlewares, here is a list of configuration properties to use:
+To have things consistent across the majority of plugins, here is a list of configuration properties to use:
 
 - `datasetBaseUrl`: the base URL for this dataset
-- `sparqlEndpoint`: an object containing the following fields:
-  - `url`: URL of the SPARQL endpoint
-  - `username`: username to authenticate against the SPARQL endpoint
-  - `password`: password used for authentication
+- `endpoint.default.url`: the default SPARQL endpoint URL
