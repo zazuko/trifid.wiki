@@ -207,7 +207,7 @@ The `trifid` object also exposes the following fields:
 - `server`: the Fastify instance
 
 ```js
-const factory = (trifid) => {
+const factory = async (trifid) => {
   const { config, logger } = trifid;
 
   // access a configuration property:
@@ -224,13 +224,11 @@ const factory = (trifid) => {
       };
     },
     routeHandler: async () => {
-      // …so some things
+      // …do some things
 
       const handler = async (_request, reply) => {
         logger.debug("reached my custom plugin");
-
-        // …so some things
-
+        // …do some things
         return reply.type("text/plain").send("Hello, world!\n");
       };
       return handler;
