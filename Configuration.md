@@ -28,7 +28,7 @@ extends:
   "extends": [
     "./config-sparql.json",
     "./config-sparql-addons.json"
-  ]  
+  ]
 }
 </pre>
     </td>
@@ -97,6 +97,7 @@ The `module` property points to the module to load.
 A string is used that will be processed by ESM `import()`.
 
 Some additional properties:
+
 - `paths`: can either be a string or an array of strings: the paths where to load this particular plugin
 - `methods`: can either be a string or an array of strings: the HTTP methods to use for this specific plugin (by default, the plugin will be called on each call)
 - `hosts`: can either be a string or an array of strings: the hosts where to load this particular plugin
@@ -201,15 +202,16 @@ This object will have a property called `config` to access a configuration key (
 To access a particular config field from the plugin (called `particularField` for example), the following can be used: `trifid.config.particularField`.
 
 The `trifid` object also exposes the following fields:
+
 - `logger`: a logger to use (default supported log levels: `'fatal'`, `'error'`, `'warn'`, `'info'`, `'debug'`, `'trace'`, `'silent'`) ; the default log level can be configured using the `server.logLevel` key
 - `server`: the Fastify instance
 
 ```js
 const factory = (trifid) => {
-  const { config, logger } = trifid
+  const { config, logger } = trifid;
 
   // access a configuration property:
-  const { particularField } = config
+  const { particularField } = config;
 
   // …do things
 
@@ -217,24 +219,24 @@ const factory = (trifid) => {
     // Register default paths and methods, in case none was provided in the configuration file
     defaultConfiguration: async () => {
       return {
-        paths: ['/plugin/path'],
-        methods: ['GET'],
-      }
+        paths: ["/plugin/path"],
+        methods: ["GET"],
+      };
     },
     routeHandler: async () => {
       // …so some things
 
       const handler = async (_request, reply) => {
-        logger.debug('reached my custom plugin')
+        logger.debug("reached my custom plugin");
 
         // …so some things
 
-        return reply.type('text/plain').send('Hello, world!\n')
-      }
-      return handler
+        return reply.type("text/plain").send("Hello, world!\n");
+      };
+      return handler;
     },
-  }
-}
+  };
+};
 ```
 
 # Template engine
@@ -265,6 +267,7 @@ template:
 ```
 
 The `trifid-core` package will try to do the following:
+
 1. read all entries in the `files` property
 2. load each file content, and map it with the key
 3. use the `main` entry as the default layout, and replace `{{{ key }}}` with the content of the file specified with that `key`.

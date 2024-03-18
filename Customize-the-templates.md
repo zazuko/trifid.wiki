@@ -13,13 +13,13 @@ It should contain the following parts:
 Middlewares should be able to configure the title of the page (the one that is in the `<title>` tag).
 
 ```hbs
-{{ title }}
+{{title}}
 ```
 
 You can also do some logic to have a fallback, like this:
 
 ```hbs
-{{#if title}}{{ title }}{{else}}Trifid{{/if}}
+{{#if title}}{{title}}{{else}}Trifid{{/if}}
 ```
 
 ## Body
@@ -27,7 +27,7 @@ You can also do some logic to have a fallback, like this:
 This is where the different views will be rendered:
 
 ```hbs
-{{{ body }}}
+{{{body}}}
 ```
 
 ## Header
@@ -41,7 +41,7 @@ This is how we can do it:
 
 ```hbs
 {{#unless disableHeader}}
-  {{{ header }}}
+  {{{header}}}
 {{/unless}}
 ```
 
@@ -55,7 +55,7 @@ This is how we can do it:
 
 ```hbs
 {{#unless disableFooter}}
-  {{{ footer }}}
+  {{{footer}}}
 {{/unless}}
 ```
 
@@ -64,34 +64,33 @@ This is how we can do it:
 This is an example of layout:
 
 ```hbs
-<!DOCTYPE html>
 <html>
 
-<head>
-  <meta charset="utf-8" />
-  <title>{{#if title}}{{ title }}{{else}}Trifid{{/if}}</title>
-{{#each styles}}
-  <link rel="stylesheet" href="{{ this }}" />
-{{/each}}
-</head>
+  <head>
+    <meta charset="utf-8" />
+    <title>{{#if title}}{{title}}{{else}}Trifid{{/if}}</title>
+    {{#each styles}}
+      <link rel="stylesheet" href="{{this}}" />
+    {{/each}}
+  </head>
 
-<body>
-  {{#unless disableHeader}}
-  {{{ header }}}
-  {{/unless}}
+  <body>
+    {{#unless disableHeader}}
+      {{{header}}}
+    {{/unless}}
 
-  <main class="trifid-main">
-    {{{ body }}}
-  </main>
+    <main class="trifid-main">
+      {{{body}}}
+    </main>
 
-  {{#unless disableFooter}}
-  {{{ footer }}}
-  {{/unless}}
+    {{#unless disableFooter}}
+      {{{footer}}}
+    {{/unless}}
 
-{{#each scripts}}
-  <script src="{{ this }}"></script>
-{{/each}}
-</body>
+    {{#each scripts}}
+      <script src="{{this}}"></script>
+    {{/each}}
+  </body>
 
 </html>
 ```
@@ -109,7 +108,7 @@ Each Trifid middleware will receive a `render` function in the `trifid` object t
 This function looks like this:
 
 ```js
-async (templatePath, context, options = {})
+async(templatePath, context, (options = {}));
 ```
 
 where:
@@ -123,31 +122,37 @@ where:
 This `render` function will return a string, and this is how you can use it:
 
 ```js
-import { dirname } from 'path'
-import { fileURLToPath } from 'url'
+import { dirname } from "path";
+import { fileURLToPath } from "url";
 
-const currentDir = dirname(fileURLToPath(import.meta.url))
+const currentDir = dirname(fileURLToPath(import.meta.url));
 
 const factory = (trifid) => {
-  const { render } = trifid
+  const { render } = trifid;
 
   return {
     defaultConfiguration: async () => {
       return {
-        paths: ['/plugin/path'],
-        methods: ['GET'],
-      }
+        paths: ["/plugin/path"],
+        methods: ["GET"],
+      };
     },
     routeHandler: async () => {
       const handler = async (_request, reply) => {
-        return reply.type('text/plain').send(await render(`${currentDir}/../views/your-view.hbs`, {
-      name: 'John Doe',
-    }, { title: 'My custom page' }))
-      }
-      return handler
+        return reply.type("text/plain").send(
+          await render(
+            `${currentDir}/../views/your-view.hbs`,
+            {
+              name: "John Doe",
+            },
+            { title: "My custom page" }
+          )
+        );
+      };
+      return handler;
     },
-  }
-}
+  };
+};
 
-export default factory
+export default factory;
 ```

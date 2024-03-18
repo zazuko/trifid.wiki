@@ -1,4 +1,4 @@
-Welcome to the trifid wiki!
+# Welcome to the Trifid Documentation
 
-
-**Warning:** this wiki is for the next major release of Trifid.
+> [!IMPORTANT]
+> This configuration is for the latest stable major version of Trifid.
