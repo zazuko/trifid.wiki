@@ -87,6 +87,11 @@ server:
 </tbody>
 </table>
 
+The `server.logFormat` can take one of the following value: `json` or `pretty`. 
+If it is set to `pretty`, it will use [`pino-pretty`](https://github.com/pinojs/pino-pretty) as transport, else it will use the default JSON option from Pino.
+By default, `server.logFormat` is set to `pretty`, which is great for development purposes.
+For production, it is recommended to switch it to `json` as it would be easier to parse them using some tools.
+
 Since Trifid is using Fastify under the hood, here is the list of available options: https://fastify.dev/docs/latest/Reference/Server/
 
 # Plugins
