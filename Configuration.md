@@ -61,6 +61,7 @@ server:
     port: 8080
     host: 0.0.0.0
   logLevel: info
+  logFormat: pretty
   options:
     trustProxy: true
 </pre>
@@ -74,6 +75,7 @@ server:
       "host": "0.0.0.0"
     },
     "logLevel": "info",
+    "logFormat": "pretty",
     "options": {
       "trustProxy": true
     }
